@@ -19,6 +19,12 @@ bilder/zimt-kerze-42/Aufgabe_24.jpg
 - **Bilder:** Erlaubt sind `.jpg`, `.jpeg`, `.png`, `.webp` und `.gif`. Die Seite findet das passende Format selbst. `Aufgabe_5.jpg` statt `Aufgabe_05.jpg` funktioniert auch.
 - **Achtung:** GitHub unterscheidet Groß- und Kleinschreibung. `aufgabe_01.jpg` (kleines „a“) wird nicht gefunden.
 - Fehlt ein Bild, steht dort „Hinter Türchen X versteckt sich noch nichts“. Man kann Bilder also auch nach und nach hochladen.
+- **Link unter einer Aufgabe (optional):** eine Textdatei `Link_05.txt` in denselben Ordner legen (Nummer wie beim Bild, großes „L“). Erste Zeile: die Adresse, beginnend mit `https://`. Zweite Zeile (optional): der Text auf dem Knopf, sonst steht dort „Zum Link“. Beispiel:
+
+  ```
+  https://www.youtube.com/watch?v=abc123
+  Hier geht's zum Video
+  ```
 
 ## Auf GitHub Pages veröffentlichen
 

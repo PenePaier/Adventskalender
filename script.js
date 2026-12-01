@@ -147,6 +147,25 @@ async function oeffneKalender(eingabe) {
   return "";
 }
 
+// Optionaler Link unter der Aufgabe: bilder/<code>/Link_05.txt
+// Erste Zeile: die Adresse, zweite Zeile (optional): der Text auf dem Knopf
+async function ladeLink(tag) {
+  const namen = [`Link_${String(tag).padStart(2, "0")}.txt`];
+  if (tag < 10) namen.push(`Link_${tag}.txt`);
+  for (const name of namen) {
+    try {
+      const antwort = await fetch(`${kalenderOrdner}/${name}`, { cache: "no-cache" });
+      if (!antwort.ok) continue;
+      const zeilen = (await antwort.text()).replace(/^\uFEFF/, "").split(/\r?\n/).map((z) => z.trim());
+      // Nur echte Web-Adressen zulassen
+      if (/^https?:\/\//i.test(zeilen[0])) return { adresse: zeilen[0], text: zeilen[1] || "Zum Link" };
+    } catch {
+      // keine Verbindung: dann eben ohne Link
+    }
+  }
+  return null;
+}
+
 // ---------- Bild eines Tages anzeigen ----------
 async function zeige(tag) {
   aktuell = tag;
@@ -165,6 +184,14 @@ async function zeige(tag) {
     t.classList.toggle("gewaehlt", +t.dataset.tag === tag);
   });
   history.replaceState(null, "", `${location.search}#tag-${tag}`);
+
+  $("aufgabe-link").classList.add("hidden");
+  ladeLink(tag).then((link) => {
+    if (!link || aktuell !== tag) return;
+    $("aufgabe-link-a").href = link.adresse;
+    $("aufgabe-link-a").textContent = `🔗 ${link.text}`;
+    $("aufgabe-link").classList.remove("hidden");
+  });
 
   const rahmen = $("rahmen");
   const img = $("bild");
